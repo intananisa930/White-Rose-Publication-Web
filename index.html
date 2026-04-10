@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+  <title>White Rose Publication</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #f5f3ef;
+      --surface: #ffffff;
+      --border: #e2ddd6;
+      --text: #1a1714;
+      --muted: #7a7268;
+      --accent: #2a4a7f;
+      --accent-lt: #eef1f8;
+      --shadow: 0 2px 12px rgba(0,0,0,.07);
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* ── TOP BAR ── */
+    .top-bar {
+      background: #0d1b2e;
+      color: #fff;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 110;
+      box-shadow: 0 2px 16px rgba(0,0,0,.35);
+    }
+    .top-bar .left { display: flex; align-items: center; flex-shrink: 0; }
+    .top-bar .left a { display: flex; align-items: center; text-decoration: none; }
+    .top-bar .left img { width: 25px; opacity: .85; transition: opacity .2s; }
+    .top-bar .left img:hover { opacity: 1; }
+    .top-bar .center {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .top-bar .center img { width: 30px; }
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .top-bar .right { display: flex; align-items: center; gap: .75rem; flex-shrink: 0; }
+    .top-bar .right a {
+      color: rgba(255,255,255,.8);
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 500;
+    }
+    .top-bar .right a:hover { color: #fff; }
+    .divider { color: rgba(255,255,255,.3); font-size: .85rem; }
+
+    /* ── UNIVERSITY LOGOS — full-width, evenly spaced ── */
+    .logos {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 1.6rem 5%;
+      background: #f8f7f4;
+      border-bottom: 1px solid var(--border);
+    }
+    .logos img {
+      height: 75px;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.2s;
+    }
+    .logos img:hover { transform: scale(1.03); }
+    .logo-divider {
+      width: 1px;
+      height: 65px;
+      background: #d0ccc5;
+      flex-shrink: 0;
+    }
+
+    /* ── NAV ── */
+    .main-nav {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 1rem;
+    }
+    .dropdown-container {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .dropdown { position: relative; display: inline-block; }
+    .dropbtn {
+      background: transparent;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      padding: 0.6rem 0.2rem;
+      cursor: pointer;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: white;
+      min-width: 240px;
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+      z-index: 100;
+      top: 100%;
+      left: 0;
+    }
+    .dropdown:hover .dropdown-content { display: block; }
+    .dropdown-content a {
+      color: var(--text);
+      padding: 0.7rem 1rem;
+      text-decoration: none;
+      display: block;
+      font-size: 0.85rem;
+    }
+    .dropdown-content a:hover { background: var(--accent-lt); }
+
+    /* ── HERO — dark blue gradient ── */
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem 3.5rem;
+      background: linear-gradient(160deg, #0d1b2e 0%, #1a3560 45%, #1e5fa8 100%);
+      color: #fff;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.7);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .hero-sub {
+      max-width: 600px;
+      margin: 0 auto 2.2rem;
+      color: rgba(255,255,255,0.75);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Search bar — white input + dark button */
+    .search-bar {
+      display: flex;
+      max-width: 660px;
+      margin: 0 auto 1.6rem;
+      border-radius: 50px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+    .search-bar input {
+      flex: 1;
+      padding: 1rem 1.4rem;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      font-family: 'DM Sans', sans-serif;
+      background: #fff;
+      color: #333;
+    }
+    .search-bar input::placeholder { color: #aaa; }
+    .search-bar button {
+      padding: 1rem 1.8rem;
+      background: #1a2f52;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .search-bar button:hover { background: #0d1b2e; }
+    .search-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.7);
+      display: inline-block;
+    }
+
+    /* Filter pills — outlined on dark bg */
+    .search-filters {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .filter-chip {
+      padding: 0.45rem 1.5rem;
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .filter-chip.active {
+      background: rgba(255,255,255,0.2);
+      border-color: rgba(255,255,255,0.8);
+      color: #fff;
+    }
+    .filter-chip:hover { background: rgba(255,255,255,0.15); border-color: #fff; color: #fff; }
+
+    /* ── STATS BAR — Playfair numbers, dividers between ── */
+    .stats-bar {
+      display: flex;
+      background: white;
+      border-bottom: 1px solid var(--border);
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 1.8rem 1rem;
+      position: relative;
+    }
+    /* Dividers between stats */
+    .stat + .stat::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      height: 60%;
+      width: 1px;
+      background: var(--border);
+    }
+    .stat .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .stat .lbl {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* ── PUBLICATIONS SECTION ── */
+    .publications-section {
+      max-width: 1400px;
+      margin: 2.5rem auto;
+      padding: 0 2rem;
+    }
+    .pub-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .pub-eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+    .pub-section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+    }
+    .pub-view-all {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .pub-filter-bar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .pub-filter-btn {
+      padding: 0.5rem 1.5rem;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+    }
+    .pub-filter-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .pub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.8rem;
+    }
+    .pub-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .pub-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .pub-card-top { display: flex; justify-content: space-between; margin-bottom: 0.8rem; flex-wrap: wrap; gap: 0.5rem; }
+    .pub-type-badge {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.8rem;
+      background: var(--accent-lt);
+      border-radius: 20px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .pub-uni-tag { font-size: 0.7rem; color: var(--muted); }
+    .pub-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+    .pub-card-authors { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.6rem; }
+    .pub-card-excerpt {
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pub-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .pub-save-btn {
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--muted);
+      margin-right: 0.3rem;
+    }
+    .pub-save-btn.saved { color: #f5a623; }
+    .pub-card-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    .pub-loading, .pub-empty { text-align: center; padding: 3rem; color: var(--muted); }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+
+    /* Tablet */
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .pub-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero h2 { font-size: 2.2rem; }
+      .logos { padding: 1.4rem 3%; }
+      .logos img { height: 60px; }
+      .stat .num { font-size: 1.8rem; }
+    }
+
+    /* Mobile Landscape */
+    @media (min-width: 481px) and (max-width: 767px) {
+      .pub-grid { grid-template-columns: 1fr; }
+      .hero h2 { font-size: 1.8rem; }
+      .search-bar { flex-direction: column; border-radius: 12px; }
+      .search-bar input { border-radius: 12px 12px 0 0; }
+      .search-bar button { width: 100%; border-radius: 0 0 12px 12px; justify-content: center; }
+      .logos { padding: 1.2rem 2%; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+      .logos img { height: 50px; }
+      .logo-divider { display: none; }
+      .dropdown-container { flex-direction: column; align-items: center; gap: 0.5rem; }
+      .dropbtn { width: 200px; background: var(--accent-lt); border-radius: 8px; padding: 0.5rem; }
+      .stat .num { font-size: 1.5rem; }
+    }
+
+    /* Mobile Portrait */
+    @media (max-width: 480px) {
+      .top-bar { padding: 0 1rem; }
+      .brand-name { font-size: 0.85rem; }
+      .top-bar .center { position: static; transform: none; }
+      .top-bar .right a { font-size: 0.7rem; }
+
+      .logos {
+        justify-content: center;
+        gap: 1rem;
+        padding: 1rem;
+        flex-wrap: wrap;
+      }
+      .logos img { height: 42px; }
+      .logo-divider { display: none; }
+
+      .dropdown-container { flex-direction: column; align-items: center; gap: 0.4rem; }
+      .dropbtn { width: 180px; padding: 0.4rem; font-size: 0.85rem; background: var(--accent-lt); border-radius: 8px; }
+
+      .hero { padding: 2rem 1rem 2rem; }
+      .hero h2 { font-size: 1.6rem; }
+      .hero-sub { font-size: 0.88rem; }
+      .search-bar { flex-direction: column; border-radius: 12px; }
+      .search-bar input { border-radius: 12px 12px 0 0; padding: 0.8rem 1rem; }
+      .search-bar button { width: 100%; border-radius: 0 0 12px 12px; justify-content: center; padding: 0.8rem; }
+      .filter-chip { padding: 0.35rem 1.2rem; font-size: 0.8rem; }
+
+      .stats-bar { flex-wrap: wrap; }
+      .stat { flex: 0 0 50%; }
+      .stat + .stat::before { display: none; }
+      .stat { border: 1px solid var(--border); }
+      .stat .num { font-size: 1.6rem; }
+      .stat .lbl { font-size: 0.65rem; }
+
+      .publications-section { padding: 0 1rem; margin: 1.5rem auto; }
+      .pub-section-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .pub-section-header h2 { font-size: 1.3rem; }
+      .pub-filter-bar { gap: 0.5rem; }
+      .pub-filter-btn { padding: 0.35rem 1rem; font-size: 0.75rem; }
+      .pub-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .pub-card { padding: 1rem; }
+      .pub-card-title { font-size: 0.95rem; }
+      .pub-card-excerpt { font-size: 0.75rem; }
+    }
+
+    /* Very small phones */
+    @media (max-width: 360px) {
+      .brand-name { font-size: 0.7rem; }
+      .dropbtn { width: 150px; font-size: 0.75rem; }
+      .hero h2 { font-size: 1.3rem; }
+      .filter-chip { padding: 0.25rem 1rem; font-size: 0.7rem; }
+      .stat .num { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="left"><a href="index.html"><img src="assets/whitehomesymbol.png" alt="Home"></a></div>
+    <div class="center"><img src="assets/whiteroselogo.png" alt="Logo"><span class="brand-name">White Rose Publication</span></div>
+    <div class="right"><a href="#">Login</a><span class="divider">|</span><a href="#">Create Account</a></div>
+  </header>
+
+  <!-- UNIVERSITY LOGOS -->
+  <section class="logos" aria-label="Partner Universities">
+    <img src="assets/universityofleeds.png" alt="University of Leeds">
+    <div class="logo-divider" role="separator" aria-hidden="true"></div>
+    <img src="assets/universityofsheffield.png" alt="University of Sheffield">
+    <div class="logo-divider" role="separator" aria-hidden="true"></div>
+    <img src="assets/universityofyork.png" alt="University of York">
+  </section>
+
+  <!-- NAVIGATION -->
+  <nav class="main-nav" aria-label="Main navigation">
+    <div class="dropdown-container">
+      <div class="dropdown">
+        <button class="dropbtn" aria-haspopup="true">Discover ▼</button>
+        <div class="dropdown-content" role="menu">
+          <a href="#" role="menuitem">Research Statistics</a>
+          <a href="#" role="menuitem">Restricted Items &amp; Requesting</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropbtn" aria-haspopup="true">Research Papers ▼</button>
+        <div class="dropdown-content" role="menu">
+          <a href="#" role="menuitem">About</a>
+          <a href="#" role="menuitem">FAQs</a>
+          <a href="#" role="menuitem">Copyright, Licence and Reuse Information</a>
+          <a href="#" role="menuitem">Privacy and Data Protection</a>
+          <a href="#" role="menuitem">Takedown Policy</a>
+          <a href="#" role="menuitem">Information for Depositors</a>
+          <a href="#" role="menuitem">Contact</a>
+          <a href="#" role="menuitem">Accessibility</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropbtn" aria-haspopup="true">E-Theses ▼</button>
+        <div class="dropdown-content" role="menu">
+          <a href="#" role="menuitem">About</a>
+          <a href="#" role="menuitem">Deposit</a>
+          <a href="#" role="menuitem">FAQs</a>
+          <a href="#" role="menuitem">Copyright and Reuse Information</a>
+          <a href="#" role="menuitem">Privacy and Data Protection</a>
+          <a href="#" role="menuitem">Takedown Policy</a>
+          <a href="#" role="menuitem">Other Sources of E-Theses</a>
+          <a href="#" role="menuitem">Contact</a>
+          <a href="#" role="menuitem">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO — dark blue gradient -->
+  <section class="hero" aria-label="Search repository">
+    <p class="hero-eyebrow">Open Access Research Repository</p>
+    <h2>Welcome to White Rose<br>Publication</h2>
+    <p class="hero-sub">Discover thousands of peer-reviewed papers, theses and research outputs from the Universities of Leeds, Sheffield and York.</p>
+    <div class="search-bar" role="search">
+      <input type="text" id="heroSearch" placeholder="Search research papers, theses, authors..." aria-label="Search publications" />
+      <button id="heroSearchBtn" aria-label="Search">
+        <span class="search-dot" aria-hidden="true"></span> Search
+      </button>
+    </div>
+    <div class="search-filters" role="group" aria-label="Filter by type">
+      <div class="filter-chip active" data-filter="all" role="button" tabindex="0" aria-pressed="true">All</div>
+      <div class="filter-chip" data-filter="article" role="button" tabindex="0" aria-pressed="false">Research Papers</div>
+      <div class="filter-chip" data-filter="thesis" role="button" tabindex="0" aria-pressed="false">E-Theses</div>
+    </div>
+  </section>
+
+  <!-- STATS BAR — Playfair font, dividers -->
+  <div class="stats-bar" aria-label="Repository statistics">
+    <div class="stat">
+      <span class="num" id="stat-total">15,785+</span>
+      <span class="lbl">Publications</span>
+    </div>
+    <div class="stat">
+      <span class="num" id="stat-unis">3</span>
+      <span class="lbl">Universities</span>
+    </div>
+    <div class="stat">
+      <span class="num" id="stat-papers">~40</span>
+      <span class="lbl">Papers/Working Day</span>
+    </div>
+    <div class="stat">
+      <span class="num" id="stat-theses">~2-3</span>
+      <span class="lbl">Theses/Working Day</span>
+    </div>
+  </div>
+
+  <!-- PUBLICATIONS SECTION -->
+  <section class="publications-section" aria-label="Recent publications">
+    <div class="pub-section-header">
+      <div>
+        <p class="pub-eyebrow">Open Access Repository</p>
+        <h2>Recent Publications</h2>
+      </div>
+      <a href="result.html" class="pub-view-all">View all publications →</a>
+    </div>
+    <div class="pub-filter-bar" role="group" aria-label="Filter publications">
+      <button class="pub-filter-btn active" data-filter="all">All</button>
+      <button class="pub-filter-btn" data-filter="article">Research Papers</button>
+      <button class="pub-filter-btn" data-filter="thesis">E-Theses</button>
+    </div>
+    <div class="pub-grid" id="pubGrid" aria-live="polite">
+      <div class="pub-loading">Loading publications…</div>
+    </div>
+  </section>
+
+  <script>
+    const API = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+      ? 'http://localhost:5000'
+      : window.location.origin;
+
+    // ── Saved items ──
+    function getSaved() { try { return JSON.parse(localStorage.getItem('wrp_saved') || '[]'); } catch { return []; } }
+    function setSaved(arr) { localStorage.setItem('wrp_saved', JSON.stringify(arr)); }
+    function toggleSave(btn, id) {
+      let saved = getSaved();
+      const isSaved = saved.includes(id);
+      if (isSaved) { saved = saved.filter(s => s !== id); btn.textContent = '☆'; btn.classList.remove('saved'); }
+      else { saved.push(id); btn.textContent = '★'; btn.classList.add('saved'); }
+      setSaved(saved);
+    }
+
+    // ── Stats ──
+    fetch(`${API}/api/stats`)
+      .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+      .then(data => {
+        document.getElementById('stat-total').textContent = Number(data.total).toLocaleString() + '+';
+      })
+      .catch(() => {
+        document.getElementById('stat-total').textContent = '15,785+';
+      });
+
+    // ── Publications ──
+    let currentFilter = 'all';
+    let allRecent = [];
+
+    function renderCard(pub) {
+      const saved = getSaved();
+      const isSaved = saved.includes(pub.id || pub.title);
+      const pubType = pub.type === 'article' ? 'Journal Article' : pub.type === 'thesis' ? 'Thesis' : 'Publication';
+      return `
+        <article class="pub-card">
+          <div class="pub-card-top">
+            <span class="pub-type-badge">${pubType}</span>
+            <span class="pub-uni-tag">${pub.institution || ''}</span>
+          </div>
+          <h3 class="pub-card-title">${pub.title || 'Untitled'}</h3>
+          ${pub.authors ? `<p class="pub-card-authors">${pub.authors}</p>` : ''}
+          ${pub.description ? `<p class="pub-card-excerpt">${pub.description}</p>` : ''}
+          <div class="pub-card-footer">
+            <span>
+              <button class="pub-save-btn ${isSaved ? 'saved' : ''}"
+                onclick="toggleSave(this, '${(pub.id || pub.title).replace(/'/g, "\\'")}')"
+                aria-label="${isSaved ? 'Unsave' : 'Save'} publication">
+                ${isSaved ? '★' : '☆'}
+              </button>
+              📅 ${pub.date_display || ''}
+            </span>
+            <a href="${pub.url || '#'}" target="_blank" rel="noopener" class="pub-card-link">Read more →</a>
+          </div>
+        </article>`;
+    }
+
+    function renderGrid(filter) {
+      const grid = document.getElementById('pubGrid');
+      const pubs = filter === 'all' ? allRecent : allRecent.filter(p => p.type === filter);
+      if (!pubs.length) { grid.innerHTML = '<div class="pub-empty">No publications found.</div>'; return; }
+      grid.innerHTML = pubs.map(renderCard).join('');
+    }
+
+    fetch(`${API}/api/recent?limit=12`)
+      .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+      .then(data => { allRecent = data; renderGrid(currentFilter); })
+      .catch(() => {
+        document.getElementById('pubGrid').innerHTML =
+          '<div class="pub-empty">⚠️ Cannot connect to server. Make sure Flask is running.</div>';
+      });
+
+    // Pub filter buttons
+    document.querySelectorAll('.pub-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pub-filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderGrid(currentFilter);
+      });
+    });
+
+    // Hero filter chips
+    let heroFilterType = 'all';
+    document.querySelectorAll('.search-filters .filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.search-filters .filter-chip').forEach(c => {
+          c.classList.remove('active');
+          c.setAttribute('aria-pressed', 'false');
+        });
+        chip.classList.add('active');
+        chip.setAttribute('aria-pressed', 'true');
+        heroFilterType = chip.dataset.filter;
+      });
+      chip.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chip.click(); }
+      });
+    });
+
+    // Search
+    function doSearch() {
+      const q = document.getElementById('heroSearch').value.trim();
+      window.location.href = `result.html?q=${encodeURIComponent(q)}&type=${heroFilterType}&page=1`;
+    }
+    document.getElementById('heroSearchBtn').addEventListener('click', doSearch);
+    document.getElementById('heroSearch').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+  </script>
+</body>
+</html>
